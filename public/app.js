@@ -63,13 +63,13 @@ function home() {
     <section class="hero"><div class="hero-copy"><div class="eyebrow">The home collection</div>
     <h1>Make room<br>for living.</h1><p>Thoughtfully chosen furniture, lighting and objects for a home that feels like you.</p>
     <div class="hero-buttons"><a class="button primary" href="/shop">Shop the collection <span aria-hidden="true">→</span></a><a class="text-link" href="#story">Our story</a></div></div>
-    <div class="hero-art"><img src="/photos/hero.jpg" alt="A minimalist wooden console styled with ceramic vases"><span class="art-caption">NORTHLINE / HOME 01</span></div></section>
+    <div class="hero-art"><img src="/photos/hero.jpg" alt="A minimalist wooden console styled with ceramic vases"><span class="art-caption">OAKLANE / HOME 01</span></div></section>
     <div class="benefits">${['Free shipping over $150','Curated for everyday living','Secure account checkout'].map((b,i)=>`<div class="benefit">${benefitIcons[i]}<span>${b}</span></div>`).join('')}</div>
     <section class="catalog"><div class="section-heading"><div><div class="eyebrow">Explore the shop</div><h2>Featured pieces</h2></div><a class="text-link" href="/shop">View all →</a></div>
     ${chips()}<div class="product-grid">${products.slice(0,4).map(card).join('')}</div></section>
     <section class="catalog"><div class="section-heading"><div><div class="eyebrow">Fresh arrivals</div><h2>More to explore</h2></div><a class="text-link" href="/shop">View all →</a></div>
     <div class="product-grid">${products.slice(8,12).map(card).join('')}</div></section>
-    <section id="story" class="story"><div><div class="eyebrow">About Northline</div><h2>Considered objects, everyday comfort.</h2><p>Northline Market brings together warm materials, practical details and timeless shapes for the spaces you use most.</p></div><a class="button secondary" href="/shop">Explore the shop →</a></section></div>`;
+    <section id="story" class="story"><div><div class="eyebrow">About Oaklane</div><h2>Considered objects, everyday comfort.</h2><p>Oaklane Living brings together warm materials, practical details and timeless shapes for the spaces you use most.</p></div><a class="button secondary" href="/shop">Explore the shop →</a></section></div>`;
 }
 function shop() {
   const params = new URLSearchParams(location.search);
@@ -131,13 +131,13 @@ function account() {
   const suffix = location.search;
   return `<div class="wrap page auth-page"><section class="auth-layout">
     <div class="auth-visual"><img src="/photos/account-still-life.jpg" alt="A bedside lamp and vase styled on a wooden cabinet">
-      <div class="auth-visual-top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> NORTHLINE MARKET</div>
-      <div class="auth-visual-copy"><span class="auth-kicker">THE NORTHLINE EDIT</span><h2>A home for<br> your favorites.</h2>
+      <div class="auth-visual-top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> OAKLANE MARKET</div>
+      <div class="auth-visual-copy"><span class="auth-kicker">THE OAKLANE EDIT</span><h2>A home for<br> your favorites.</h2>
       <p>Sign in to keep track of your orders and discover your account.</p></div>
     </div>
     <div class="auth-form-panel"><div class="auth-form-inner"><div class="eyebrow">Member access</div>
     <h1>${register?'Create an account':'Welcome back.'}</h1>
-    <p class="auth-intro">${register?'Join Northline Market to start placing and tracking orders.':'Enter your email and password. New customers will get an account automatically.'}</p>
+    <p class="auth-intro">${register?'Join Oaklane Living to start placing and tracking orders.':'Enter your email and password. New customers will get an account automatically.'}</p>
     <nav class="auth-tabs" aria-label="Account access"><a class="${!register?'selected':''}" href="/login${esc(suffix)}" ${!register?'aria-current="page"':''}>Sign in</a>
     <a class="${register?'selected':''}" href="/register${esc(suffix)}" ${register?'aria-current="page"':''}>Create account</a></nav>
     <form id="auth-form">${register?field('Full name','name','text','name'):''}${field('Email address','email','email','email')}
@@ -190,7 +190,7 @@ async function render() {
     if (version!==routeVersion) return;
     main.innerHTML = html;
     document.querySelector('.account-link').href = user ? '/account' : '/login';
-    document.title = (path==='/shop'?'Shop':path==='/cart'?'Your cart':['/account','/login','/register'].includes(path)?'Account':path==='/orders'?'My orders':path==='/checkout'?'Checkout':'Home & Living') + ' — Northline Market';
+    document.title = (path==='/shop'?'Shop':path==='/cart'?'Your cart':['/account','/login','/register'].includes(path)?'Account':path==='/orders'?'My orders':path==='/checkout'?'Checkout':'Home & Living') + ' — Oaklane Living';
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   } catch (e) {
     if (version===routeVersion) main.innerHTML = `<div class="wrap page"><p class="notice error">${esc(e.message)}</p><button class="button primary" id="retry">Try again</button></div>`;

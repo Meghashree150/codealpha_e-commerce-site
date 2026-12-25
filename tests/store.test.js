@@ -20,7 +20,7 @@ test('storefront account and order lifecycle', async t => {
   }
   const page = await fetch(base + '/product/arc-table-lamp');
   assert.equal(page.status,200);
-  assert.match(await page.text(), /Northline Market/);
+  assert.match(await page.text(), /Oaklane Living/);
   const catalog = await call('/products');
   assert.equal(catalog.body.length,16);
   const product = catalog.body[0];

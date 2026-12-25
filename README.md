@@ -1,4 +1,4 @@
-# Northline Market
+# Oaklane Living
 
 A complete Node.js storefront for home goods. The frontend uses plain HTML, CSS and JavaScript. Express serves the storefront and JSON API. SQLite stores products, users, sessions, orders and order items.
 
