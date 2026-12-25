@@ -24,6 +24,7 @@ Open http://localhost:3000. The database is created automatically at `data/store
 Checkout currently uses **pay on delivery**. No card payments are collected. Shipping is $8 below $150 and free at $150 or above. Prices are in USD. Product and interior photographs are locally stored Pexels stock images. They are representative images and should be replaced with photographs of the actual merchandise before a commercial launch. See `PHOTO_CREDITS.md`.
 
 The dedicated sign-in and registration pages are available at `/login` and `/register`.
+The sign-in form also creates an account for a new, valid email address with a password of 8–128 characters. Existing accounts require their saved password. Email ownership verification is not configured.
 
 ## Verify
 

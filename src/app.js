@@ -89,9 +89,22 @@ function createApp({ db = openDatabase(), production = process.env.NODE_ENV === 
   });
   app.post('/api/login', authLimit, async (req,res) => {
     const { email, password } = req.body || {};
-    if (typeof email !== 'string' || email.length > 254 || typeof password !== 'string' || password.length > 128)
-      return res.status(400).json({ error: 'Enter a valid email and password.' });
-    const user = db.prepare('SELECT * FROM users WHERE email=?').get(email.trim().toLowerCase());
+    if (typeof email !== 'string' || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
+        typeof password !== 'string' || password.length < 8 || password.length > 128)
+      return res.status(400).json({ error: 'Enter a valid email and a password of 8–128 characters.' });
+    const normalized = email.trim().toLowerCase();
+    let user = db.prepare('SELECT * FROM users WHERE email=?').get(normalized);
+    if (!user) {
+      const name = normalized.split('@')[0].replace(/[._-]+/g, ' ').trim().slice(0,80) || 'Customer';
+      const passwordHash = await hashPassword(password);
+      const inserted = db.prepare('INSERT OR IGNORE INTO users (name,email,password_hash) VALUES (?,?,?)').run(name,normalized,passwordHash);
+      if (inserted.changes) {
+        const id = Number(inserted.lastInsertRowid);
+        startSession(res, id);
+        return res.status(201).json({ user: { id, name, email: normalized }, created: true });
+      }
+      user = db.prepare('SELECT * FROM users WHERE email=?').get(normalized);
+    }
     if (!user || !(await verifyPassword(password, user.password_hash))) return res.status(401).json({ error: 'Incorrect email or password.' });
     startSession(res, user.id);
     res.json({ user: { id: user.id, name: user.name, email: user.email } });

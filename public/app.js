@@ -137,14 +137,14 @@ function account() {
     </div>
     <div class="auth-form-panel"><div class="auth-form-inner"><div class="eyebrow">Member access</div>
     <h1>${register?'Create an account':'Welcome back.'}</h1>
-    <p class="auth-intro">${register?'Join Northline Market to start placing and tracking orders.':'Sign in to your Northline Market account.'}</p>
+    <p class="auth-intro">${register?'Join Northline Market to start placing and tracking orders.':'Enter your email and password. New customers will get an account automatically.'}</p>
     <nav class="auth-tabs" aria-label="Account access"><a class="${!register?'selected':''}" href="/login${esc(suffix)}" ${!register?'aria-current="page"':''}>Sign in</a>
     <a class="${register?'selected':''}" href="/register${esc(suffix)}" ${register?'aria-current="page"':''}>Create account</a></nav>
     <form id="auth-form">${register?field('Full name','name','text','name'):''}${field('Email address','email','email','email')}
     <div class="field"><label for="f-password">Password</label><div class="password-field">
-    <input id="f-password" name="password" type="password" autocomplete="${register?'new-password':'current-password'}" maxlength="128" ${register?'minlength="8"':''} required>
+    <input id="f-password" name="password" type="password" autocomplete="${register?'new-password':'current-password'}" maxlength="128" minlength="8" required>
     <button type="button" id="toggle-password" aria-label="Show password" aria-pressed="false">Show</button></div></div>
-    ${register?'<p class="password-hint">Use at least 8 characters.</p>':''}<div id="form-error" role="alert"></div>
+    <p class="password-hint">Use at least 8 characters.</p><div id="form-error" role="alert"></div>
     <button class="button primary full auth-submit" type="submit">${register?'Create account':'Sign in'} <span aria-hidden="true">→</span></button></form>
     <p class="auth-foot">Your account details are protected with secure sign-in.</p></div></div>
     </section></div>`;

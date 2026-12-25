@@ -46,6 +46,14 @@ test('storefront account and order lifecycle', async t => {
   assert.equal((await call('/orders')).status,401);
   assert.equal((await call('/login',{email:'customer@example.test',password:'wrong-password'})).status,401);
   assert.equal((await call('/login',{email:'customer@example.test',password:'safe-password-123'})).status,200);
+  await call('/logout',{});
+  const firstLogin = await call('/login',{email:'new.customer@example.test',password:'new-password-123'});
+  assert.equal(firstLogin.status,201);
+  assert.equal(firstLogin.body.created,true);
+  cookie = firstLogin.headers.get('set-cookie').split(';')[0];
+  assert.equal((await call('/me')).body.user.email,'new.customer@example.test');
+  assert.equal((await call('/login',{email:'new.customer@example.test',password:'wrong-password'})).status,401);
+  assert.equal((await call('/login',{email:'invalid',password:'new-password-123'})).status,400);
   const cross = await fetch(base+'/api/logout',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://other.example'},body:'{}'});
   assert.equal(cross.status,403);
 });
