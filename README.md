@@ -11,7 +11,7 @@ npm ci
 npm start
 ```
 
-Open http://localhost:3000. The database is created automatically at `data/store.sqlite` and seeded with eight products. Registration and orders persist across restarts. To use another port, set `PORT` in your environment. On PowerShell, use `$env:PORT = "3001"` before starting.
+Open http://localhost:3000. The database is created automatically at `data/store.sqlite` and seeded with 16 products. Registration and orders persist across restarts. To use another port, set `PORT` in your environment. On PowerShell, use `$env:PORT = "3001"` before starting.
 
 ## Features
 

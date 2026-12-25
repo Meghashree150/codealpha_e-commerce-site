@@ -67,6 +67,8 @@ function home() {
     <div class="benefits">${['Free shipping over $150','Curated for everyday living','Secure account checkout'].map((b,i)=>`<div class="benefit">${benefitIcons[i]}<span>${b}</span></div>`).join('')}</div>
     <section class="catalog"><div class="section-heading"><div><div class="eyebrow">Explore the shop</div><h2>Featured pieces</h2></div><a class="text-link" href="/shop">View all →</a></div>
     ${chips()}<div class="product-grid">${products.slice(0,4).map(card).join('')}</div></section>
+    <section class="catalog"><div class="section-heading"><div><div class="eyebrow">Fresh arrivals</div><h2>More to explore</h2></div><a class="text-link" href="/shop">View all →</a></div>
+    <div class="product-grid">${products.slice(8,12).map(card).join('')}</div></section>
     <section id="story" class="story"><div><div class="eyebrow">About Northline</div><h2>Considered objects, everyday comfort.</h2><p>Northline Market brings together warm materials, practical details and timeless shapes for the spaces you use most.</p></div><a class="button secondary" href="/shop">Explore the shop →</a></section></div>`;
 }
 function shop() {
