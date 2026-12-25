@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: northline-market
+    runtime: node
+    plan: starter
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.24.0
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_PATH
+        value: /var/data/store.sqlite
+      - key: TRUST_PROXY
+        value: "1"
+    disk:
+      name: northline-data
+      mountPath: /var/data
+      sizeGB: 1
