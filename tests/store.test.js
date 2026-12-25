@@ -22,9 +22,9 @@ test('storefront account and order lifecycle', async t => {
   assert.equal(page.status,200);
   assert.match(await page.text(), /Oaklane Living/);
   const catalog = await call('/products');
-  assert.equal(catalog.body.length,16);
+  assert.equal(catalog.body.length,25);
   const product = catalog.body[0];
-  assert.equal((await call('/products?category=Lighting')).body.length,3);
+  assert.equal((await call('/products?category=Lighting')).body.length,4);
   assert.equal((await call('/orders')).status,401);
   assert.equal((await call('/register',{name:'A',email:'bad',password:'short'})).status,400);
   const registration = await call('/register',{name:'Test Customer',email:'customer@example.test',password:'safe-password-123'});

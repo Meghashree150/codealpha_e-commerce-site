@@ -22,3 +22,12 @@ Photographs are from Pexels and are used under the [Pexels license](https://www.
 | wall-shelf.jpg | [Brown Wooden Wall Mounted Rack](https://www.pexels.com/photo/brown-wooden-wall-mounted-rack-4503950/) |
 | linen-table-runner.jpg | [Linen and Cotton Table Runners Lying on Furniture](https://www.pexels.com/photo/linen-and-cotton-table-runners-lying-on-furniture-5741880/) |
 | ceramic-bowl.jpg | [White Ceramic Bowl in Close Up Shot](https://www.pexels.com/photo/white-ceramic-bowl-in-close-up-shot-6944482/) |
+| desk-lamp.jpg | [Modern Wooden Desk Lamp in Minimalist Interior](https://www.pexels.com/photo/modern-wooden-desk-lamp-in-minimalist-interior-38986380/) |
+| ceramic-planter.jpg | [Green Plant in a Beige Ceramic Pot](https://www.pexels.com/photo/green-plant-in-a-beige-ceramic-pot-6968197/) |
+| glass-candle-holder.jpg | [A Lighted Candle in a Clear Glass Container](https://www.pexels.com/photo/a-lighted-candle-in-a-clear-glass-container-10518532/) |
+| coffee-table.jpg | [Modern Living Room with Wooden Coffee Table](https://www.pexels.com/photo/modern-living-room-with-wooden-coffee-table-30440152/) |
+| cotton-bedspread.jpg | [Bed with Pillows and Blankets by the Window](https://www.pexels.com/photo/bed-with-pillows-and-blankets-by-the-window-6187669/) |
+| drinking-glasses.jpg | [Two Clear Drinking Glasses on Table](https://www.pexels.com/photo/two-clear-drinking-glasses-on-table-1166646/) |
+| wood-wall-clock.jpg | [Brown Wooden Round Wall Clock](https://www.pexels.com/photo/brown-wooden-round-wall-clock-4095545/) |
+| linen-napkins.jpg | [Close Up of a Dinner Table Setting](https://www.pexels.com/photo/close-up-of-a-dinner-table-setting-7651664/) |
+| cutting-board.jpg | [Wooden Cutting Boards on Kitchen Table](https://www.pexels.com/photo/wooden-cutting-boards-on-kitchen-table-6208155/) |
